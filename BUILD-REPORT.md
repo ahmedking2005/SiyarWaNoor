@@ -128,8 +128,17 @@ All plugins fetched from pub.dev and their Android build files scanned:
 
 ## 7) Local verification (this VM)
 
-- `flutter analyze`: **0 errors, 0 warnings** — 22 info-level notices, almost all the new
-  Flutter's `material.dart → material_ui` deprecation infos (cosmetic, SDK-wide).
+- `flutter analyze`: **CORRECTION (2026-12-08, after CI Run #2):** the stage-1
+  "0 errors / 0 warnings" wording was misleading. Measured plainly with this SDK
+  (Flutter 3.50.1, `~/workspace/flutter-sdk`), `flutter analyze` reports **22
+  issues, all info-level, and exits 1** — which is exactly why CI Run #2 failed
+  at the Analyze step. Breakdown of the 22: 18× `deprecated_member_use` (this
+  SDK deprecates `package:flutter/material.dart` / `cupertino.dart` in favour of
+  the new `material_ui` / `cupertino_ui` packages — SDK-wide, not app bugs) plus
+  4 real code lints (2× `unintended_html_in_doc_comment`, 1×
+  `unnecessary_brace_in_string_interps`, 1× `use_null_aware_elements`) — the 4
+  real ones are fixed in §10; the 18 deprecation infos remain by decision (no
+  import migration; the workflow analyze gate is handled separately).
 - `flutter test`: **2/2 passed** (Arabic normalisation + diacritic stripping — the pair
   that must stay in sync with the Python DB builder).
 - `flutter build apk --debug --target-platform android-arm64`: **GREEN** — final run
@@ -259,3 +268,243 @@ watch the first CI run, verify APK identity/signature/ABI from the artifact, del
   3. First CI run → verify APK identity/signature/ABI from the artifact → deliver.
   4. Still open from §8: narrator-voice pick (3-voice test) and the «الملحدين»
      clarification.
+
+## 10) Lint fix after CI Run #2 (2026-12-08)
+
+CI Run #2 failed only at `flutter analyze` (22 info-level issues, exit 1).
+Fixed the 4 real code lints; the 18 `deprecated_member_use` SDK infos were
+left untouched by decision (no `material_ui` import migration):
+
+1. `lib/audio/audio_handler.dart` (doc comment, line 12): wrapped the queue-id
+   format in backticks — `` `"<storyId>#<chapterIndex>"` `` — clearing both
+   `unintended_html_in_doc_comment` spots (cols 41 and 51).
+2. `lib/screens/player_screen.dart` (line 181): `'${sp}×'` → `'$sp×'`
+   (`unnecessary_brace_in_string_interps`).
+3. `lib/widgets/glass.dart` (line 168): `if (trailing != null) trailing!,` →
+   `?trailing,` (null-aware element; semantically identical — the element is
+   included iff `trailing` is non-null).
+
+Verification with the local SDK after the fix: `flutter analyze` = **18 issues
+found, all 18 `deprecated_member_use` infos**; `flutter test` = **2/2 passed**.
+Only the 3 changed `lib/` files were pushed to `ahmedking2005/SiyarWaNoor`
+(main). The workflow file was not touched in this stage.
+
+## 11) CI Run #4 + split-per-abi fix (2026-12-08)
+
+CI Run #4 result:
+- Generate hadith database ✓ (CI regeneration from the pinned jsDelivr editions works)
+- Analyze ✓
+- Build release APK ✓ — `app-release.apk` built, 31,008,893 bytes
+- Verify ✗ — the APK contains `lib/armeabi-v7a` and `lib/x86_64` despite
+  `--target-platform android-arm64` + abiFilters (the known checklist trap:
+  abiFilters does not stop Flutter plugins from packaging other ABIs into a
+  universal APK). Artifact upload was skipped because Verify failed.
+
+Fix applied (workflow only, both local copies kept identical and YAML-validated):
+switched to split-per-abi and ship only the arm64 artifact.
+1. Build step renamed to `Build release APK (split-per-abi, ship arm64 only)`;
+   run line → `flutter build apk --release --split-per-abi` (signing env unchanged).
+2. Verify step APK path → `APK=$(ls build/app/outputs/flutter-apk/app-arm64-v8a-release.apk)`
+   (ABI grep guard and aapt2 badging lines unchanged).
+3. Upload artifact path → `build/app/outputs/flutter-apk/app-arm64-v8a-release.apk`
+   (artifact name `SiyarWaNoor-release-apk` unchanged).
+
+The repo-root copy `WORKFLOW-build-apk.yml` was pushed via the GitHub connector;
+the live `.github/workflows/build-apk.yml` is updated separately through the
+GitHub web UI (connector cannot write that path — 403).
+
+## 12) CI Run #5 + abiFilters/split-per-abi conflict fix (2026-12-08)
+
+CI Run #5 result:
+- Build step ✗ at project evaluation (`:app`), exact error:
+  "Conflicting configuration : 'arm64-v8a' in ndk abiFilters cannot be present
+  when splits abi filters are set : armeabi-v7a,x86_64,arm64-v8a"
+- Root cause: the §11 fix switched the workflow to
+  `flutter build apk --release --split-per-abi` (Flutter sets the splits ABI
+  filters itself), while `android/app/build.gradle.kts` still carried
+  `ndk { abiFilters += listOf("arm64-v8a") }` in defaultConfig. AGP rejects
+  the combination at evaluation time — the two mechanisms conflict.
+
+Fix applied (commit `19c51b12dba8b79d7bc48b2391af2463d3e2597c`, pushed via the
+GitHub connector, read-back blob SHA `6e2502dcf7c9ac4c1e578930119b339099d0f4ef`
+matches local byte-for-byte):
+- Removed the whole `ndk { abiFilters … }` block from
+  `android/app/build.gradle.kts` (the only file changed). The stale comment
+  was replaced with a note that ABI selection is done by the CI split-per-abi
+  build and only `app-arm64-v8a-release.apk` ships; a project-wide grep
+  confirms no `abiFilters`/`splits` configuration remains anywhere in
+  `android/`.
+
+Local proof — attempted, environment-blocked (honest status):
+- `flutter build apk --release --split-per-abi` was attempted locally four
+  times. Every attempt failed BEFORE any project evaluation with Gradle's
+  "Could not dispatch a message to the daemon" — including
+  `./gradlew :app:help --no-daemon`, which fails identically, while
+  `./gradlew --version` works. The forked daemon starts and writes its
+  greeting, then the client cannot dispatch and the daemon is stopped.
+  This is a cell-environment failure (Gradle daemon dispatch), unrelated to
+  the project config: it reproduces with a bare `help` task and no build.
+- The push was still made because the config change is certainly the named
+  fix: the CI error names this exact abiFilters block, it is now removed,
+  and no other ABI-selection config exists in the project. The arm64-only
+  APK proof (size + `unzip -l` showing only `lib/arm64-v8a/`) therefore
+  remains gated on the next CI run, which the workflow's Verify step will
+  check exactly as in Run #4.
+
+Lesson recorded in APK-ERROR-CHECKLIST.md: never combine `--split-per-abi`
+with `ndk abiFilters` — one ABI-selection mechanism only.
+
+## 13) CI Run #6 success + local signing delivery + logo integration (2026-12-08)
+
+**Run #6: SUCCESS** — all steps green; Verify step proved arm64-v8a ONLY;
+package `com.ahmed.siyarwanoor`, versionName 1.0.0 (versionCode 2001),
+artifact `SiyarWaNoor-release-apk` = 30,747,717 bytes. The artifact APK was
+UNSIGNED (keystore decode step skipped — repo secrets not yet added), so
+Ahmed's install attempt failed with "package appears invalid", exactly as
+expected for an unsigned APK.
+
+**Signing delivery (Job 1, local):** the Run #6 artifact APK was downloaded,
+confirmed unsigned (`apksigner verify`: DOES NOT VERIFY, missing MANIFEST),
+zipaligned (`zipalign -p 4`), then signed with the app's ONE fixed keystore
+`signing/siyar-release.jks` (alias `siyar`) using build-tools 36.0.0
+apksigner with file-based password options (values never printed).
+Verification of the delivered file:
+- `apksigner verify --verbose`: Verifies — v2 true, v3 true, 1 signer.
+- Signer cert: DN `CN=Siyar wa Noor, O=Ahmed, C=EG`, RSA 2048,
+  cert SHA-256 `6690e14322c428912271787938b66e2d0fb7e576ba65d69f5016bd3dd043cb76`.
+- aapt2 badging: `com.ahmed.siyarwanoor` versionCode 2001 / versionName 1.0.0.
+- Native libs inside: `lib/arm64-v8a/` ONLY. Zipalign check passed.
+- Delivered: `delivery/SiyarWaNoor-v1.0.0-arm64.apk` — 30,802,694 bytes,
+  SHA-256 `34b0ae130732d707d91fb693953f1e3abf1cec28ea00fdad783ff12385ab32bc`.
+Note: future CI builds signed via the repo secrets use the SAME keystore,
+so this delivery and CI builds share one signing identity and can update
+each other.
+
+**Logo integration (Job 2, local only — NOT pushed):** new app icon
+(emerald/gold open book + eight-point star, generated for this app) taken
+from `icon-source/media-generation-siyar-wa-noor-icon-0-...webp`
+(1600×1600). Master PNG kept at `icon-source/siyar-icon-1024.png`
+(1024×1024). Legacy launcher icons regenerated by resizing the full
+square source as-is (rounded corners/dark background are baked into the
+art; Android launchers apply their own mask) into
+`android/app/src/main/res/mipmap-{mdpi 48, hdpi 72, xhdpi 96, xxhdpi 144,
+xxxhdpi 192}/ic_launcher.png`, replacing the Flutter defaults.
+Status: ready locally — the 5 icon PNGs are binaries and still need the
+browser binary-upload route into the repo before the next CI build can
+pick them up; likewise the repo secrets remain pending for fully-signed
+CI builds.
+
+## 14) On-device recording fixes: scroll snap-back, screen overlap, player downloads (2026-12-08)
+
+Ahmed installed the signed v1.0.0 and sent a screen recording with four
+complaints. Each was diagnosed from the code (and cross-checked against
+frames extracted from the recording), fixed at the root, and verified with
+`flutter analyze` + `flutter test` on the pinned SDK.
+
+### Bug 1 — Hadith reader: cannot scroll, view jitters/fades and snaps back
+Root causes (all in `lib/screens/hadith_reader_screen.dart` + repository):
+- The hadith future was created inside `build()`:
+  `FutureBuilder(future: widget.repo.hadithsInBook(...))`. That repository
+  method (`lib/data/hadith_repository.dart`) runs a fresh, uncached SQLite
+  query per call, so every rebuild produced a NEW future.
+- The scroll listener called `setState` on EVERY scroll-offset change to
+  drive the top progress bar. Rebuild → new future → FutureBuilder dropped
+  back to `ConnectionState.waiting` with `snap.data == null` → item list
+  became empty → scroll extent collapsed to 0 → the position clamped and
+  the view snapped back to the top; the cycle repeated continuously,
+  which is exactly the recorded jitter/fade/snap-back.
+- Every list item was also wrapped in `StaggerItem`, whose fade/rise
+  replayed as recycled children re-entered the viewport (see Bug 2).
+Fix:
+- The future is created ONCE in `initState` (`_hadithsFuture` field) and
+  handed to the FutureBuilder.
+- Progress is a `ValueNotifier<double>`; only the 3px progress bar is
+  wrapped in a `ValueListenableBuilder`. Scrolling now rebuilds nothing
+  else — the screen and the list are untouched by scroll ticks.
+- `StaggerItem` removed from this list (the app's longest lazily-built
+  list); the ListView is the single scroll owner, and the floating
+  prev/next glass bar is a sibling overlay that never competes for
+  gestures.
+
+### Bug 2 — Elements overlap while scrolling (Home, Stories, Library, Settings)
+Two shared root causes:
+- (a) `StaggerItem` (`lib/motion.dart`) was a StatelessWidget built on
+  `TweenAnimationBuilder` applying `Opacity` + `Transform.translate(18px)`.
+  Both are PAINT-ONLY effects: a mid-animation card is painted up to 18px
+  below its layout box and translucent, i.e. painted OVER the next card
+  with both texts visible through each other. In lazily built lists,
+  children are disposed and re-created as they leave/re-enter the cache
+  extent, so ordinary scrolling continuously restarted these animations —
+  at any moment many cards were mid-flight. Seen in the recording on Home
+  (حديث اليوم area vs the two Sahih cards, «وصل حديثًا» rows) and the
+  Stories card list.
+  Fix: `StaggerItem` is now stateful with a session-wide once-only
+  registry keyed by a new `onceKey` parameter. The entrance plays exactly
+  once per item identity; every later build (recycling, rebuilds, tab
+  revisits) returns the child BARE — no Opacity, no Transform. Call sites
+  pass stable keys: home `home-col-<id>` / `home-cat-<id>` /
+  `home-new-<storyId>`, Sahihs `book-<collection>-<bookNo>`, Stories
+  `story-<storyId>`.
+- (b) `RootShell`'s `AnimatedSwitcher` (`lib/main.dart`) used the default
+  layout, which STACKS the outgoing and incoming tab screens for the whole
+  380ms crossfade. Switching tabs mid-fling therefore painted the previous
+  screen's header/chips straight over the new screen — the recording shows
+  «مكتبة القصص» title + category chips ghosting over «مكتبتي» and its
+  segmented control (and the same ghosting family on the pushed Settings
+  route). Fix: `layoutBuilder` now renders ONLY the current child; the
+  incoming screen still fades/slides in with the spring motion, but two
+  screens are never painted on top of each other.
+
+### Bug 3 — Audio player: no working download; playback never started
+Root causes:
+- The player's download action was hard-coded dead:
+  `_PlayerAction(icon: download, label: 'التنزيل مع الحزم', onTap: null)`
+  in `lib/screens/player_screen.dart`.
+- `StoryAudioHandler.playStory` had ZERO call sites — nothing in the app
+  ever loaded audio, so the play button toggled an empty player.
+- No download/storage layer existed at all, and the Library «التنزيلات»
+  tab hard-coded "0 MB / nothing downloaded", which would have kept lying
+  once downloads existed.
+Fix:
+- New `lib/audio/story_audio.dart`: the single distribution constant
+  `kStoryAudioBaseUrl =
+  https://github.com/ahmedking2005/SiyarWaNoor/releases/download/audio-v1`,
+  per-story file name derived from the story id (`<storyId>.mp3`), a
+  `StoryAudioStore` over `<appDocuments>/audio/` (filesystem = source of
+  truth for "downloaded"), and a `StoryDownloadTask` (dart:io HttpClient,
+  streams to `.part` then renames, cancellable, progress callbacks).
+- New `StoryDownloadAction` in the player sheet with honest states:
+  narration unpublished → «الصوت قيد الإنتاج» (disabled, never a dead
+  tap); published → «تنزيل الصوت» with live % progress (tap cancels);
+  downloaded → «تم التنزيل» (tap offers deletion); failure →
+  «إعادة المحاولة». No new dependencies, no system TTS anywhere.
+- Playback is wired end-to-end and PREFERS THE LOCAL FILE: the story
+  reader's live audio bar starts a downloaded narration at the saved
+  resume position; the player sheet's play button loads the story when it
+  isn't the loaded one (local file first, published URL streaming as
+  fallback). Handler gained `playStoryUrls`, `loadedStoryId`,
+  `queueLength`, and a clamped `seekToChapter` (a single-file narration
+  has a 1-item queue regardless of section count); the chapters sheet
+  offers per-section rows only when the queue really is per-section.
+- Library «التنزيلات» now scans the real audio directory: per-story rows
+  with true sizes, a delete action, and a storage header computed from
+  the files on disk.
+
+### Bug 4 — Launcher icon check
+Verified, no code change: `android/app/src/main/AndroidManifest.xml`
+references `@mipmap/ic_launcher`, and all five density files
+(`mipmap-{mdpi 48, hdpi 72, xhdpi 96, xxhdpi 144, xxxhdpi 192}`) are the
+new emerald/gold icons (real PNGs, regenerated 2026-12-08 13:43 local).
+
+### Verification
+- `flutter analyze`: 0 errors, 0 warnings. 19 info-level issues, ALL the
+  pre-existing `deprecated_member_use` class from this SDK's material
+  split (18 baseline + 1 in the new test file's material import); CI's
+  `--no-fatal-infos` gate is unaffected. Two `unintended_html_in_doc_comment`
+  infos introduced by the new file were fixed before landing.
+- `flutter test`: 4/4 pass — the 2 pre-existing data tests plus 2 new:
+  the narration URL scheme (base constant + file name from story id) and
+  a widget test proving `StaggerItem` animates a `onceKey` exactly once
+  and then renders its child bare.
+- No build attempted locally (the Gradle-daemon dispatch failure from
+  earlier today is an environment issue; CI builds the pushed commit).

@@ -76,6 +76,7 @@ class HomeScreen extends StatelessWidget {
                         Expanded(
                           child: StaggerItem(
                             index: i,
+                            onceKey: 'home-col-${cols[i].id}',
                             child: Pressable(
                               onTap: () => onOpenSahihs(cols[i].id),
                               child: Container(
@@ -165,6 +166,7 @@ class HomeScreen extends StatelessWidget {
                       final count = all.where((s) => s.category == cats[i].id).length;
                       return StaggerItem(
                         index: i,
+                        onceKey: 'home-cat-${cats[i].id}',
                         child: SurfaceCard(
                           onTap: () => onOpenStories(cats[i].id),
                           child: Column(
@@ -199,7 +201,8 @@ class HomeScreen extends StatelessWidget {
                     for (var i = 0; i < items.length; i++)
                       Padding(
                         padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-                        child: StaggerItem(index: i, child: _NewArrivalRow(story: items[i])),
+                        child: StaggerItem(
+                            index: i, onceKey: 'home-new-${items[i].id}', child: _NewArrivalRow(story: items[i])),
                       ),
                   ],
                 );

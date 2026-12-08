@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../audio/story_audio.dart';
 import '../data/hadith_repository.dart';
 import '../data/story_repository.dart';
 import '../state/app_state.dart';
@@ -134,43 +135,125 @@ class _Favorites extends StatelessWidget {
   }
 }
 
-class _Downloads extends StatelessWidget {
+/// Downloads tab — a REAL view of the narration files on disk
+/// (StoryAudioStore is the source of truth). The previous version hard-coded
+/// "0 MB / nothing downloaded", which would have kept lying once the player
+/// download button started saving files.
+class _Downloads extends StatefulWidget {
   const _Downloads({required this.stories});
   final StoryRepository stories;
 
   @override
+  State<_Downloads> createState() => _DownloadsState();
+}
+
+class _DownloadsState extends State<_Downloads> {
+  late Future<({List<Story> all, Map<String, int> sizes})> _future;
+
+  @override
+  void initState() {
+    super.initState();
+    _future = _load();
+  }
+
+  Future<({List<Story> all, Map<String, int> sizes})> _load() async {
+    final all = await widget.stories.load();
+    final ids = await StoryAudioStore.downloadedIds();
+    final sizes = <String, int>{
+      for (final id in ids) id: await StoryAudioStore.localSize(id),
+    };
+    return (all: all, sizes: sizes);
+  }
+
+  Future<void> _delete(String id) async {
+    await StoryAudioStore.delete(id);
+    setState(() => _future = _load());
+  }
+
+  @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return ListView(
-      physics: const BouncingScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 120),
-      children: [
-        // Storage usage bar (Stitch) — real state: nothing downloaded yet.
-        Text('مساحة التنزيلات', style: Theme.of(context).textTheme.titleMedium),
-        const SizedBox(height: 8),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(6),
-          child: const LinearProgressIndicator(value: 0, minHeight: 8),
-        ),
-        const SizedBox(height: 6),
-        Text('0 ميجا مستخدمة', style: TextStyle(fontSize: 12.5, color: scheme.onSurfaceVariant)),
-        const SizedBox(height: 22),
-        const Center(
-          child: Column(
-            children: [
-              OrnamentTile(label: '✦', size: 64),
-              SizedBox(height: 12),
-              Text('لا تنزيلات بعد'),
-              SizedBox(height: 4),
-              Text(
-                'حزم الصوت تُنشر تباعًا بعد اعتماد صوت الراوي،\nوستظهر هنا مجمّعة حسب التصنيف مع أحجامها.',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 13, height: 1.6),
+    return FutureBuilder<({List<Story> all, Map<String, int> sizes})>(
+      future: _future,
+      builder: (context, snap) {
+        final data = snap.data;
+        if (data == null) return const Center(child: CircularProgressIndicator());
+        final published = data.all.where((s) => s.hasAudio).length;
+        final downloaded = data.sizes.entries.toList()
+          ..sort((a, b) => a.key.compareTo(b.key));
+        final totalBytes = data.sizes.values.fold(0, (a, b) => a + b);
+        final totalMb = (totalBytes / (1024 * 1024)).toStringAsFixed(1);
+        String titleOf(String id) =>
+            data.all.where((s) => s.id == id).firstOrNull?.title ?? id;
+        return ListView(
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 120),
+          children: [
+            // Storage bar (Stitch): share of published narrations on disk.
+            Text('مساحة التنزيلات', style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 8),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: LinearProgressIndicator(
+                value: published == 0 ? 0 : downloaded.length / published,
+                minHeight: 8,
               ),
-            ],
-          ),
-        ),
-      ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              published == 0
+                  ? '$totalMb ميجا مستخدمة'
+                  : '${downloaded.length} من $published قصة منشورة الصوت على الجهاز • $totalMb ميجا مستخدمة',
+              style: TextStyle(fontSize: 12.5, color: scheme.onSurfaceVariant),
+            ),
+            const SizedBox(height: 22),
+            if (downloaded.isEmpty)
+              const Center(
+                child: Column(
+                  children: [
+                    OrnamentTile(label: '✦', size: 64),
+                    SizedBox(height: 12),
+                    Text('لا تنزيلات بعد'),
+                    SizedBox(height: 4),
+                    Text(
+                      'حزم الصوت تُنشر تباعًا بعد اعتماد صوت الراوي.\nنزّل تعليق أي قصة من المشغّل الصوتي وسيظهر هنا مع حجمه.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 13, height: 1.6),
+                    ),
+                  ],
+                ),
+              )
+            else
+              for (final e in downloaded)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: SurfaceCard(
+                    child: Row(
+                      children: [
+                        const Icon(Icons.download_done, color: Color(0xFF0D5C46), size: 22),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(titleOf(e.key), style: const TextStyle(fontWeight: FontWeight.w600)),
+                              Text('${(e.value / (1024 * 1024)).toStringAsFixed(1)} ميجا',
+                                  style: TextStyle(fontSize: 12.5, color: scheme.onSurfaceVariant)),
+                            ],
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: 'حذف التنزيل',
+                          icon: const Icon(Icons.delete_outline, size: 20),
+                          onPressed: () => _delete(e.key),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+          ],
+        );
+      },
     );
   }
 }

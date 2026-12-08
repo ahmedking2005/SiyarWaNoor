@@ -151,6 +151,7 @@ class SahihsScreenState extends State<SahihsScreen> {
                       final b = books[i];
                       return StaggerItem(
                         index: i.clamp(0, 12),
+                        onceKey: 'book-${b.collection}-${b.bookNo}',
                         child: Padding(
                           padding: const EdgeInsets.only(bottom: 8),
                           child: Pressable(

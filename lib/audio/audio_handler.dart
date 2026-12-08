@@ -58,7 +58,16 @@ class StoryAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler 
     await session.configure(const AudioSessionConfiguration.speech());
   }
 
-  /// Play a story from its local chapter files (downloaded or bundled).
+  int _queueLength = 0;
+  String? _loadedStoryId;
+
+  /// Number of items in the currently loaded queue (0 = nothing loaded).
+  int get queueLength => _queueLength;
+
+  /// Story id of the currently loaded queue, if any.
+  String? get loadedStoryId => _loadedStoryId;
+
+  /// Play a story from its local chapter files (downloaded narration).
   /// [files] are absolute file paths, one per chapter/section.
   Future<void> playStory({
     required String storyId,
@@ -68,24 +77,72 @@ class StoryAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler 
     required List<String> chapterTitles,
     int initialChapter = 0,
     Duration initialPosition = Duration.zero,
-  }) async {
-    final items = <MediaItem>[];
-    final sources = <AudioSource>[];
-    for (var i = 0; i < files.length; i++) {
-      final item = MediaItem(
+  }) {
+    return _loadQueue(
+      storyId: storyId,
+      count: files.length,
+      makeItem: (i) => MediaItem(
         id: '$storyId#$i',
         title: title,
         album: category,
         artist: chapterTitles.length > i ? chapterTitles[i] : title,
         extras: {'storyId': storyId, 'chapter': i},
-      );
+      ),
+      makeSource: (i, item) => AudioSource.file(files[i], tag: item),
+      initialChapter: initialChapter,
+      initialPosition: initialPosition,
+    );
+  }
+
+  /// Play a story by streaming its published narration URLs. Used only when
+  /// no local download exists — playback always prefers the local file
+  /// (see StoryAudioStore.localFile call sites).
+  Future<void> playStoryUrls({
+    required String storyId,
+    required String title,
+    required String category,
+    required List<String> urls,
+    required List<String> chapterTitles,
+    int initialChapter = 0,
+    Duration initialPosition = Duration.zero,
+  }) {
+    return _loadQueue(
+      storyId: storyId,
+      count: urls.length,
+      makeItem: (i) => MediaItem(
+        id: '$storyId#$i',
+        title: title,
+        album: category,
+        artist: chapterTitles.length > i ? chapterTitles[i] : title,
+        extras: {'storyId': storyId, 'chapter': i},
+      ),
+      makeSource: (i, item) => AudioSource.uri(Uri.parse(urls[i]), tag: item),
+      initialChapter: initialChapter,
+      initialPosition: initialPosition,
+    );
+  }
+
+  Future<void> _loadQueue({
+    required String storyId,
+    required int count,
+    required MediaItem Function(int) makeItem,
+    required AudioSource Function(int, MediaItem) makeSource,
+    required int initialChapter,
+    required Duration initialPosition,
+  }) async {
+    final items = <MediaItem>[];
+    final sources = <AudioSource>[];
+    for (var i = 0; i < count; i++) {
+      final item = makeItem(i);
       items.add(item);
-      sources.add(AudioSource.file(files[i], tag: item));
+      sources.add(makeSource(i, item));
     }
     queue.add(items);
+    _queueLength = count;
+    _loadedStoryId = storyId;
     await _player.setAudioSources(
       sources,
-      initialIndex: initialChapter.clamp(0, files.length - 1),
+      initialIndex: count == 0 ? 0 : initialChapter.clamp(0, count - 1),
       initialPosition: initialPosition,
     );
     play();
@@ -107,6 +164,8 @@ class StoryAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler 
   @override
   Future<void> stop() async {
     cancelSleepTimer();
+    _queueLength = 0;
+    _loadedStoryId = null;
     await _player.stop();
     await super.stop();
   }
@@ -114,7 +173,13 @@ class StoryAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler 
   @override
   Future<void> seek(Duration position) => _player.seek(position);
 
-  Future<void> seekToChapter(int index) => _player.seek(Duration.zero, index: index);
+  /// Seek to a chapter, clamped to the loaded queue. A story published as a
+  /// single narration file has a 1-item queue whatever its section count is,
+  /// so an unclamped chapter index would seek out of range.
+  Future<void> seekToChapter(int index) {
+    if (_queueLength <= 0) return Future.value();
+    return _player.seek(Duration.zero, index: index.clamp(0, _queueLength - 1));
+  }
 
   @override
   Future<void> skipToNext() => _player.seekToNext();

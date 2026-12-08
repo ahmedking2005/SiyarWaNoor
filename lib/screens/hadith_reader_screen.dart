@@ -20,16 +20,31 @@ class HadithReaderScreen extends StatefulWidget {
 
 class _HadithReaderScreenState extends State<HadithReaderScreen> {
   final _scroll = ScrollController();
-  double _progress = 0;
+
+  /// Reading progress for the slim top bar ONLY. Driven by a notifier so a
+  /// scroll tick rebuilds just the 3px bar — never the screen or the list.
+  /// (Previously the listener called setState on every pixel; combined with
+  /// the future-in-build below, every rebuild handed FutureBuilder a brand-new
+  /// future, it dropped back to "waiting" with an empty list, the scroll
+  /// extent collapsed to zero and the view snapped back to the top — Ahmed's
+  /// "cannot scroll, jitters and fades" bug.)
+  final ValueNotifier<double> _progress = ValueNotifier(0);
+
+  /// The book's hadiths, loaded ONCE per screen instance — never created in
+  /// build(). Repository queries are uncached, so a build()-created future
+  /// is a new future (and a new DB query) on every single rebuild.
+  late final Future<List<Hadith>> _hadithsFuture;
+
   List<HadithBook> _allBooks = [];
 
   @override
   void initState() {
     super.initState();
+    _hadithsFuture = widget.repo.hadithsInBook(widget.book.collection, widget.book.bookNo);
     _scroll.addListener(() {
       if (!_scroll.hasClients) return;
       final max = _scroll.position.maxScrollExtent;
-      setState(() => _progress = max <= 0 ? 0 : (_scroll.offset / max).clamp(0, 1));
+      _progress.value = max <= 0 ? 0 : (_scroll.offset / max).clamp(0, 1);
     });
     widget.repo.books(widget.book.collection).then((b) {
       if (mounted) setState(() => _allBooks = b);
@@ -42,6 +57,7 @@ class _HadithReaderScreenState extends State<HadithReaderScreen> {
   @override
   void dispose() {
     _scroll.dispose();
+    _progress.dispose();
     super.dispose();
   }
 
@@ -112,35 +128,42 @@ class _HadithReaderScreenState extends State<HadithReaderScreen> {
                       ],
                     ),
                   ),
-                  // Slim progress bar (Stitch).
+                  // Slim progress bar (Stitch) — rebuilt by the notifier alone.
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 6, 16, 4),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(4),
-                      child: LinearProgressIndicator(
-                        value: _progress,
-                        minHeight: 3,
-                        backgroundColor: scheme.surfaceContainerHighest,
+                      child: ValueListenableBuilder<double>(
+                        valueListenable: _progress,
+                        builder: (context, value, _) => LinearProgressIndicator(
+                          value: value,
+                          minHeight: 3,
+                          backgroundColor: scheme.surfaceContainerHighest,
+                        ),
                       ),
                     ),
                   ),
                   Expanded(
                     child: FutureBuilder<List<Hadith>>(
-                      future: widget.repo.hadithsInBook(widget.book.collection, widget.book.bookNo),
+                      future: _hadithsFuture,
                       builder: (context, snap) {
                         final items = snap.data ?? [];
                         if (snap.connectionState != ConnectionState.done) {
                           return const Center(child: CircularProgressIndicator());
                         }
+                        // No entrance animation inside this list: it is the
+                        // app's longest lazily-built list, and per-item
+                        // fade/rise replays on recycling were half of the
+                        // scroll jitter. The single scroll owner is this
+                        // ListView; the floating prev/next bar is a sibling
+                        // overlay and never competes for gestures.
                         return ListView.builder(
                           controller: _scroll,
                           physics: const BouncingScrollPhysics(),
                           padding: const EdgeInsets.only(top: 6, bottom: 130),
                           itemCount: items.length,
-                          itemBuilder: (context, i) => StaggerItem(
-                            index: i.clamp(0, 8),
-                            child: HadithCard(hadith: items[i], bookName: widget.book.nameAr),
-                          ),
+                          itemBuilder: (context, i) =>
+                              HadithCard(hadith: items[i], bookName: widget.book.nameAr),
                         );
                       },
                     ),

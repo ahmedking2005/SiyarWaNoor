@@ -94,6 +94,15 @@ class _RootShellState extends State<RootShell> {
             duration: const Duration(milliseconds: 380),
             switchInCurve: Curves.easeOutCubic,
             switchOutCurve: Curves.easeInCubic,
+            // Render ONLY the incoming screen. The default layout stacks the
+            // outgoing and incoming screens in a Stack for the whole 380ms
+            // crossfade, so mid-switch (often mid-fling) the previous tab's
+            // header/chips painted straight over the new tab's content —
+            // the "elements overlap" ghosting in Ahmed's recording (Stories
+            // title + chips visible on top of My Library). Dropping the
+            // outgoing child keeps the fade/slide-in with zero overlap.
+            layoutBuilder: (currentChild, previousChildren) =>
+                currentChild ?? const SizedBox.shrink(),
             transitionBuilder: (child, anim) => FadeTransition(
               opacity: anim,
               child: SlideTransition(

@@ -87,22 +87,70 @@ class _PressableState extends State<Pressable>
 
 /// Staggered entrance: fades + rises each child with a per-index delay,
 /// driven by a spring curve (used for cards/lists on every screen).
-class StaggerItem extends StatelessWidget {
-  const StaggerItem({super.key, required this.index, required this.child});
+///
+/// Plays EXACTLY ONCE per [onceKey] for the whole app session. List children
+/// are disposed and re-created as they scroll in and out of the cache extent;
+/// without the once-only registry every re-creation replayed the fade/rise,
+/// and because Transform/Opacity are paint-only effects the mid-animation
+/// cards were painted offset and translucent OVER their neighbours — the
+/// overlap/ghosting Ahmed saw on Home, Stories and the Sahihs book list.
+/// Once a key has played, the child is returned bare: no Opacity, no
+/// Transform, clean separated cards at every scroll position.
+class StaggerItem extends StatefulWidget {
+  const StaggerItem({super.key, required this.index, required this.child, this.onceKey});
   final int index;
   final Widget child;
 
+  /// Stable identity of the item (story id, book key, hadith key…). The
+  /// entrance runs only the first time a key is seen; later builds — list
+  /// recycling, parent rebuilds, tab revisits — render the child directly.
+  final Object? onceKey;
+
+  static final Set<Object> _playedKeys = <Object>{};
+
+  @override
+  State<StaggerItem> createState() => _StaggerItemState();
+}
+
+class _StaggerItemState extends State<StaggerItem> with SingleTickerProviderStateMixin {
+  late final AnimationController _c;
+  late final Animation<double> _curved;
+  late final bool _animate;
+
+  @override
+  void initState() {
+    super.initState();
+    final key = widget.onceKey;
+    _animate = key == null || StaggerItem._playedKeys.add(key);
+    _c = AnimationController(
+      vsync: this,
+      duration: Duration(milliseconds: 420 + widget.index.clamp(0, 8) * 70),
+      value: _animate ? 0 : 1,
+    );
+    _curved = CurvedAnimation(parent: _c, curve: springCurve);
+    if (_animate) _c.forward();
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: Duration(milliseconds: 420 + index * 70),
-      curve: springCurve,
-      builder: (context, v, child) => Opacity(
-        opacity: v.clamp(0, 1),
-        child: Transform.translate(offset: Offset(0, 18 * (1 - v)), child: child),
-      ),
-      child: child,
+    if (!_animate) return widget.child;
+    return AnimatedBuilder(
+      animation: _curved,
+      child: widget.child,
+      builder: (context, child) {
+        final v = _curved.value;
+        if (v >= 1) return child!;
+        return Opacity(
+          opacity: v.clamp(0, 1),
+          child: Transform.translate(offset: Offset(0, 18 * (1 - v)), child: child),
+        );
+      },
     );
   }
 }

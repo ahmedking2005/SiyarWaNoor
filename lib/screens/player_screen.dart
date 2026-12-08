@@ -1,6 +1,7 @@
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/material.dart';
 import '../audio/audio_handler.dart';
+import '../audio/story_audio.dart';
 import '../data/story_repository.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
@@ -134,7 +135,7 @@ class PlayerSheet extends StatelessWidget {
                               icon: const _Seek15Icon(forward: false),
                             ),
                             Pressable(
-                              onTap: playing ? handler.pause : handler.play,
+                              onTap: () => _onPlayPause(handler, state),
                               child: Container(
                                 width: 68,
                                 height: 68,
@@ -213,11 +214,7 @@ class PlayerSheet extends StatelessWidget {
                             label: 'المفضلة',
                             onTap: () => state.toggleFavStory(story.id),
                           ),
-                          const _PlayerAction(
-                            icon: Icons.download_outlined,
-                            label: 'التنزيل مع الحزم',
-                            onTap: null,
-                          ),
+                          StoryDownloadAction(story: story),
                         ],
                       ),
                     ),
@@ -240,6 +237,44 @@ class PlayerSheet extends StatelessWidget {
               ),
       ),
     );
+  }
+
+  /// Play/pause that actually loads the story first when needed.
+  /// (Before this fix nothing in the app ever called playStory/playStoryUrls,
+  /// so the button toggled an empty player.) A downloaded narration file is
+  /// always preferred; streaming the published file is the fallback; a story
+  /// whose narration is not published yet has nothing to load — its state is
+  /// carried by the download action («الصوت قيد الإنتاج»).
+  Future<void> _onPlayPause(StoryAudioHandler handler, AppState state) async {
+    if (handler.playing) {
+      await handler.pause();
+      return;
+    }
+    if (handler.loadedStoryId == story.id) {
+      await handler.play();
+      return;
+    }
+    final resume = state.listenResume(story.id);
+    final local = await StoryAudioStore.localFile(story.id);
+    if (local != null) {
+      await handler.playStory(
+        storyId: story.id,
+        title: story.title,
+        category: story.categoryNameAr,
+        files: [local.path],
+        chapterTitles: [story.title],
+        initialPosition: Duration(seconds: resume.seconds),
+      );
+    } else if (story.hasAudio) {
+      await handler.playStoryUrls(
+        storyId: story.id,
+        title: story.title,
+        category: story.categoryNameAr,
+        urls: [storyAudioUrl(story.id)],
+        chapterTitles: [story.title],
+        initialPosition: Duration(seconds: resume.seconds),
+      );
+    }
   }
 
   void _sleepMenu(BuildContext context, StoryAudioHandler handler) {
@@ -278,21 +313,156 @@ class PlayerSheet extends StatelessWidget {
   }
 
   void _chaptersSheet(BuildContext context, StoryAudioHandler handler) {
+    // Per-section rows only make sense when the loaded queue really has one
+    // item per section; a story published as a single narration file has a
+    // 1-item queue, so offer "from the beginning" instead of dead rows.
+    final perChapter = handler.queueLength > 1 && handler.queueLength == story.sections.length;
     showModalBottomSheet(
       context: context,
       builder: (_) => SafeArea(
         child: ListView(
           shrinkWrap: true,
           children: [
-            for (var i = 0; i < story.sections.length; i++)
+            if (perChapter)
+              for (var i = 0; i < story.sections.length; i++)
+                ListTile(
+                  leading: CircleAvatar(child: Text('${i + 1}')),
+                  title: Text(story.sections[i].heading),
+                  onTap: () async {
+                    await handler.seekToChapter(i);
+                    if (context.mounted) Navigator.pop(context);
+                  },
+                )
+            else
               ListTile(
-                leading: CircleAvatar(child: Text('${i + 1}')),
-                title: Text(story.sections[i].heading),
+                leading: const CircleAvatar(child: Icon(Icons.play_arrow, size: 18)),
+                title: const Text('الاستماع من البداية'),
                 onTap: () async {
-                  await handler.seekToChapter(i);
+                  await handler.seekToChapter(0);
                   if (context.mounted) Navigator.pop(context);
                 },
               ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Per-story narration download control (player sheet).
+///
+/// States, all honest and none of them a dead tap:
+/// - narration not published yet → «الصوت قيد الإنتاج», disabled;
+/// - published, not downloaded → «تنزيل الصوت», tap downloads from the
+///   GitHub Releases manifest URL with live progress (tap again cancels);
+/// - downloaded → «تم التنزيل», tap offers deletion;
+/// - failure → «إعادة المحاولة».
+class StoryDownloadAction extends StatefulWidget {
+  const StoryDownloadAction({super.key, required this.story});
+  final Story story;
+
+  @override
+  State<StoryDownloadAction> createState() => _StoryDownloadActionState();
+}
+
+enum _DlState { checking, unpublished, idle, downloading, downloaded, error }
+
+class _StoryDownloadActionState extends State<StoryDownloadAction> {
+  _DlState _state = _DlState.checking;
+  double? _progress;
+  StoryDownloadTask? _task;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!widget.story.hasAudio) {
+      _state = _DlState.unpublished;
+    } else {
+      StoryAudioStore.isDownloaded(widget.story.id).then((done) {
+        if (mounted) setState(() => _state = done ? _DlState.downloaded : _DlState.idle);
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _task?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _start() async {
+    final task = StoryDownloadTask();
+    _task = task;
+    setState(() {
+      _state = _DlState.downloading;
+      _progress = null;
+    });
+    try {
+      await task.run(widget.story.id, (p) {
+        if (mounted) setState(() => _progress = p);
+      });
+      if (mounted) setState(() => _state = _DlState.downloaded);
+    } on StoryDownloadCancelled {
+      if (mounted) setState(() => _state = _DlState.idle);
+    } catch (_) {
+      if (mounted) setState(() => _state = _DlState.error);
+    } finally {
+      _task = null;
+    }
+  }
+
+  Future<void> _confirmDelete() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: const Text('حذف التنزيل'),
+        content: Text('سيتم حذف الملف الصوتي لقصة «${widget.story.title}» من الجهاز.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('إلغاء')),
+          TextButton(onPressed: () => Navigator.pop(context, true), child: const Text('حذف')),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    await StoryAudioStore.delete(widget.story.id);
+    if (mounted) setState(() => _state = _DlState.idle);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final (IconData icon, String label, VoidCallback? onTap) = switch (_state) {
+      _DlState.checking => (Icons.download_outlined, 'التنزيل', null),
+      _DlState.unpublished => (Icons.hourglass_top, 'الصوت قيد الإنتاج', null),
+      _DlState.idle => (Icons.download_outlined, 'تنزيل الصوت', _start),
+      _DlState.downloading => (
+          Icons.downloading,
+          _progress == null ? 'جارٍ التنزيل…' : 'جارٍ التنزيل ${(_progress! * 100).round()}٪',
+          () => _task?.cancel(),
+        ),
+      _DlState.downloaded => (Icons.download_done, 'تم التنزيل', _confirmDelete),
+      _DlState.error => (Icons.refresh, 'إعادة المحاولة', _start),
+    };
+    return Pressable(
+      enabled: onTap != null,
+      onTap: onTap,
+      child: Opacity(
+        opacity: onTap == null ? 0.45 : 1,
+        child: Column(
+          children: [
+            if (_state == _DlState.downloading)
+              SizedBox(
+                width: 24,
+                height: 24,
+                child: CircularProgressIndicator(
+                  value: _progress,
+                  strokeWidth: 2.5,
+                ),
+              )
+            else
+              Icon(icon, size: 24, color: scheme.onSurface),
+            const SizedBox(height: 3),
+            Text(label, style: TextStyle(fontSize: 11, color: scheme.onSurfaceVariant)),
           ],
         ),
       ),

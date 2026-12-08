@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../audio/story_audio.dart';
 import '../data/story_repository.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
@@ -251,16 +252,35 @@ class StoryReaderScreen extends StatelessWidget {
   }
 }
 
-/// Live bar shown only when the story actually has narration files:
-/// tapping expands the full player (Stitch screen 6).
+/// Live bar shown only when the story's narration is published:
+/// tapping expands the full player (Stitch screen 6) and, when the narration
+/// has been downloaded, starts playback from the LOCAL file at the saved
+/// resume position (playback always prefers the local file).
 class _LiveAudioBar extends StatelessWidget {
   const _LiveAudioBar({required this.story});
   final Story story;
 
+  Future<void> _open(BuildContext context) async {
+    final handler = activeHandler;
+    final local = await StoryAudioStore.localFile(story.id);
+    if (local != null && handler != null && handler.loadedStoryId != story.id && context.mounted) {
+      final resume = AppScope.of(context).listenResume(story.id);
+      await handler.playStory(
+        storyId: story.id,
+        title: story.title,
+        category: story.categoryNameAr,
+        files: [local.path],
+        chapterTitles: [story.title],
+        initialPosition: Duration(seconds: resume.seconds),
+      );
+    }
+    if (context.mounted) showPlayerSheet(context, story);
+  }
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => showPlayerSheet(context, story),
+      onTap: () => _open(context),
       child: Row(
         children: [
           Container(

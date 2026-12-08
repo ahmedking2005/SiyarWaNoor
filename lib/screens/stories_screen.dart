@@ -102,6 +102,7 @@ class StoriesScreenState extends State<StoriesScreen> {
                       final resume = state.listenResume(s.id);
                       return StaggerItem(
                         index: i.clamp(0, 10),
+                        onceKey: 'story-${s.id}',
                         child: Padding(
                           padding: const EdgeInsets.only(bottom: 10),
                           child: SurfaceCard(
