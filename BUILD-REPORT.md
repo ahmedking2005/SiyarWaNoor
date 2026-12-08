@@ -195,3 +195,67 @@ All plugins fetched from pub.dev and their Android build files scanned:
 
 Next stage after 1–3: one batched upload of this complete local tree (≤ ~65 KB chunks),
 watch the first CI run, verify APK identity/signature/ABI from the artifact, deliver.
+
+## 9) Upload stage (2026-12-08, after Ahmed created the repo)
+
+- **Repo:** `ahmedking2005/SiyarWaNoor` (public, main) — confirmed empty before upload
+  (explicit `409 Git Repository is empty`, no branches). The provider initialized it
+  with its own "Initial commit" (`b8bf6f9`) before the snapshot commit, as the
+  snapshot-push guide warns; our README.md replaced any generated one.
+- **Landed — commit `6c3a2df870a8bdb5aac15036b7f211754bf785a7`:** the complete text
+  source in one snapshot: **49 files / 287,062 bytes** — all of `lib/` (17 Dart files),
+  `test/`, `tools/*.py` + `tools/data_raw/info.min.json`, `assets/data/stories.json`,
+  all Android text sources (Gradle scripts, manifests, MainActivity, styles,
+  launch backgrounds, wrapper *properties*), pubspec.yaml/lock, BUILD-INFO.md,
+  this report, and **`WORKFLOW-build-apk.yml` at repo root** (byte-identical copy of
+  `.github/workflows/build-apk.yml` for the web-UI paste step; the workflows path
+  itself was NOT attempted through the connector — known 403).
+- **Verification:** remote tree read back (root/lib/screens/tools listings match the
+  local manifest exactly); **blob SHAs of 6 critical files match local byte-for-byte**:
+  pubspec.yaml, lib/main.dart, WORKFLOW-build-apk.yml, .gitignore,
+  assets/data/stories.json, android/app/build.gradle.kts. Local `flutter analyze`
+  re-run independently at this stage: 0 errors / 0 warnings (22 info-level SDK
+  deprecation notices, same as §7).
+- **Signing keystore — generated once, fixed for this app:** `signing/siyar-release.jks`
+  (alias `siyar`, RSA 2048, 10000 days) created locally at this stage (none existed).
+  **Proven locally per checklist §ج:** the store opens with the recorded store
+  password and `KeyStore.getKey("siyar", keyPassword)` succeeds with the recorded
+  (distinct) key password; certificate present. Values live ONLY in
+  `signing/SECRETS-VALUES.txt` and the base64 in `signing/keystore-b64.txt`
+  (2,852 chars) — both under `signing/`, which was added to `.gitignore` at this
+  stage (the folder is excluded from every upload; values never printed anywhere).
+- **NOT uploaded — binary/large files the connector snapshot route cannot carry**
+  (push_files accepts UTF-8 text only, ≤16 MiB per snapshot; the MCP body limit
+  rejected even the text fallback below with HTTP 413):
+  1. `assets/db/hadith.db` — 23,465,984 bytes, binary SQLite. The CI-regeneration
+     fallback was attempted: pushing the source editions as text
+     (`tools/data_raw/ara-bukhari.min.json`, 9.4 MB) failed with
+     **HTTP 413 request body too large**; head verified unchanged afterwards
+     (no partial commit). `ara-muslim.min.json` (8.3 MB) was not retried blind.
+  2. `assets/fonts/*.ttf` — 6 font files (~1.8 MB total), binary.
+  3. `android/app/src/main/res/mipmap-*/ic_launcher.png` — 5 files, binary.
+  4. `android/gradle/wrapper/gradle-wrapper.jar` — binary (regenerable).
+  **Alternatives (in order):** (a) upload these binaries through the GitHub web UI
+  in the same session as the workflow paste (the RAF/Shaghal precedent — web UI
+  accepts binaries); (b) CI regeneration instead: a workflow step that downloads
+  the two editions from the same jsDelivr URLs stage 1 used into `tools/data_raw/`
+  and runs `python3 tools/build_hadith_db.py` (the builder already reads
+  `tools/data_raw/` → writes `assets/db/hadith.db`), fetches the OFL fonts from
+  Google Fonts, and regenerates the wrapper jar — the prepared workflow would
+  need that step added before pasting; (c) Git LFS / Release asset for the DB —
+  not reachable through the connector snapshot route.
+  Until one of these lands, a CI run would fail on the missing `assets/db/hadith.db`
+  and font assets — the workflow paste should happen together with (a) or (b).
+- **Remaining steps (updated):**
+  1. Ahmed pastes `.github/workflows/build-apk.yml` once via the GitHub web UI
+     (content = repo-root `WORKFLOW-build-apk.yml`, verbatim) AND uploads the
+     binary files listed above (route (a)) — or approves route (b) first.
+  2. Ahmed adds the 4 secrets in **this repo's own** Secrets page (names exactly
+     as the prepared workflow expects — verified from the workflow file):
+     `KEYSTORE_B64` (whole content of `signing/keystore-b64.txt`),
+     `KEYSTORE_PASSWORD`, `KEY_ALIAS` (= `siyar`), `KEY_PASSWORD`
+     (values in `signing/SECRETS-VALUES.txt`). Back the keystore + values up
+     off-machine.
+  3. First CI run → verify APK identity/signature/ABI from the artifact → deliver.
+  4. Still open from §8: narrator-voice pick (3-voice test) and the «الملحدين»
+     clarification.
