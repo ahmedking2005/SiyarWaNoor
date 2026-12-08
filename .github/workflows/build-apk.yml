@@ -23,6 +23,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # hadith.db (23.5 MB binary) cannot be stored via the connector or the
+      # web upload, so CI regenerates it from the same pinned CDN editions
+      # the local build used (fawazahmed0/hadith-api, The Unlicense).
+      - name: Generate hadith database
+        run: |
+          curl -sL -o tools/data_raw/ara-bukhari.min.json https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari.min.json
+          curl -sL -o tools/data_raw/ara-muslim.min.json https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-muslim.min.json
+          python3 tools/build_hadith_db.py
+
       - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
