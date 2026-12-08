@@ -54,12 +54,11 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-        // arm64-v8a only (Ahmed's standing rule). NOTE: per checklist, abiFilters alone
-        // may not strip plugin .so files — the CI workflow verifies the APK lib/ folder
-        // after the build and fails if other ABIs are present.
-        ndk {
-            abiFilters += listOf("arm64-v8a")
-        }
+        // ABI selection is done by the CI build: the workflow runs
+        // `flutter build apk --release --split-per-abi` (Flutter sets the splits
+        // ABI filters itself) and ships only app-arm64-v8a-release.apk
+        // (Ahmed's arm64-only rule). Do NOT set ndk abiFilters here — AGP
+        // rejects the build when both mechanisms are present (Run #5).
     }
 
     buildTypes {
