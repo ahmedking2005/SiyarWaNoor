@@ -1,0 +1,710 @@
+{
+ "categories": [
+  {
+   "id": "seerah",
+   "name": "السيرة النبوية",
+   "icon": "moon"
+  },
+  {
+   "id": "quran",
+   "name": "قصص من القرآن",
+   "icon": "book"
+  },
+  {
+   "id": "sahaba",
+   "name": "قصص الصحابة",
+   "icon": "star"
+  },
+  {
+   "id": "tabiin",
+   "name": "قصص التابعين",
+   "icon": "scroll"
+  }
+ ],
+ "stories": [
+  {
+   "id": "story-01",
+   "category": "seerah",
+   "title": "قبل المولد: أصحاب الفيل وبيت الله",
+   "summary": "عام الفيل وحماية الله لبيته الحرام قبل مولد النبي ﷺ.",
+   "episode": 1,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-02",
+   "category": "seerah",
+   "title": "المولد والنشأة: من آمنة إلى حليمة",
+   "summary": "مولده ﷺ ورضاعته في بني سعد وحادثة شق الصدر.",
+   "episode": 2,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-03",
+   "category": "seerah",
+   "title": "الشباب الأمين: التجارة وخديجة رضي الله عنها",
+   "summary": "أمانته ﷺ في التجارة وزواجه من خديجة وتحكيم الحجر الأسود.",
+   "episode": 3,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-04",
+   "category": "seerah",
+   "title": "في غار حراء: أول الوحي",
+   "summary": "نزول «اقرأ» وبداية النبوة وموقف ورقة بن نوفل.",
+   "episode": 4,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-05",
+   "category": "seerah",
+   "title": "الدعوة سرًّا ثم جهرًا",
+   "summary": "دار الأرقم وأوائل المسلمين ثم الجهر بالدعوة.",
+   "episode": 5,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-06",
+   "category": "seerah",
+   "title": "سنوات الاضطهاد والهجرة إلى الحبشة",
+   "summary": "صبر الأوائل وعدل النجاشي وخطبة جعفر بن أبي طالب.",
+   "episode": 6,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-07",
+   "category": "seerah",
+   "title": "عام الحزن وخروج الطائف",
+   "summary": "وفاة خديجة وأبي طالب وثباته ﷺ في الطائف.",
+   "episode": 7,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-08",
+   "category": "seerah",
+   "title": "الإسراء والمعراج",
+   "summary": "رحلة الليل وفرض الصلوات الخمس.",
+   "episode": 8,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-09",
+   "category": "seerah",
+   "title": "بيعتا العقبة والهجرة إلى المدينة",
+   "summary": "الغار وسراقة وقوله ﷺ: لا تحزن إن الله معنا.",
+   "episode": 9,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-10",
+   "category": "seerah",
+   "title": "بناء الدولة: المسجد والمؤاخاة والوثيقة",
+   "summary": "السنة الأولى في المدينة وبناء المجتمع الجديد.",
+   "episode": 10,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-11",
+   "category": "seerah",
+   "title": "بدر الكبرى: يوم الفرقان",
+   "summary": "أول نصر كبير للمسلمين ودروس التوكل والأخذ بالأسباب.",
+   "episode": 11,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-12",
+   "category": "seerah",
+   "title": "أُحد والخندق: دروس الابتلاء والثبات",
+   "summary": "الرماة وحفر الخندق ومشورة سلمان الفارسي.",
+   "episode": 12,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-13",
+   "category": "seerah",
+   "title": "الحديبية وفتح مكة: لا تثريب عليكم اليوم",
+   "summary": "صلح الحديبية والفتح الأعظم وعفو النبي ﷺ.",
+   "episode": 13,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-14",
+   "category": "seerah",
+   "title": "حجة الوداع والرفيق الأعلى",
+   "summary": "خطبة الوداع ووفاته ﷺ.",
+   "episode": 14,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-15",
+   "category": "quran",
+   "title": "آدم عليه السلام: أول إنسان وأول توبة",
+   "summary": "خلق آدم وسجود الملائكة وأول توبة في تاريخ البشرية.",
+   "episode": null,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-16",
+   "category": "quran",
+   "title": "نوح عليه السلام: سفينة النجاة",
+   "summary": "صبر نوح في الدعوة وبناء السفينة والطوفان.",
+   "episode": null,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-17",
+   "category": "quran",
+   "title": "إبراهيم عليه السلام: خليل الرحمن وكسر الأصنام",
+   "summary": "بحث إبراهيم عن الحق وتحطيم الأصنام والنار الباردة.",
+   "episode": null,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-18",
+   "category": "quran",
+   "title": "يوسف عليه السلام: من الجُبّ إلى خزائن مصر",
+   "summary": "من غيابة الجب إلى عزيز مصر وعفو الإخوة.",
+   "episode": null,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-19",
+   "category": "quran",
+   "title": "موسى عليه السلام: من التابوت إلى شقّ البحر",
+   "summary": "نشأة موسى في بيت فرعون وخروج بني إسرائيل.",
+   "episode": null,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-20",
+   "category": "quran",
+   "title": "موسى والخضر: رحلة في طلب العلم",
+   "summary": "رحلة العلم والصبر على ما لم يُحط به خبرًا.",
+   "episode": null,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-21",
+   "category": "quran",
+   "title": "أصحاب الكهف: فتية آمنوا فزادهم الله هدى",
+   "summary": "فتية فرّوا بدينهم إلى الغار فناموا ثلاثمائة سنين وتسعًا.",
+   "episode": null,
+   "hero": null,
+   "status": "ready",
+   "audio_status": "pending_production",
+   "read_minutes": 5,
+   "listen_minutes": 7,
+   "sections": [
+    {
+     "heading": "مدينةٌ لا تعرف الله",
+     "paragraphs": [
+      "في مدينةٍ قديمةٍ من مدن الروم، كان يحكم ملكٌ جبّار يُدعى دقيانوس، أراد أن يفرض على الناس عبادة الأصنام، فكان يعذّب من آمن بالله ويقتله، حتى ضاقت الأرض بالمؤمنين. وفي تلك المدينة عاش فتيةٌ من أبناء الأشراف والوجهاء، آتاهم الله قلوبًا حيّة وعقولًا لا ترضى أن تسجد لحجرٍ لا يضرّ ولا ينفع.",
+      "اجتمع الفتية يومًا يتذاكرون ما آل إليه حال قومهم، فإذا بأحدهم يقول: والله ما قومنا على شيءٍ من الحق؛ يعبدون ما ينحتون، والله وحده هو ربّ السماوات والأرض. فوجد كلٌّ منهم في كلام صاحبه صدًى لما في صدره، فتعاهدوا على الإيمان، وربط الله على قلوبهم فثبتوا.",
+      "كان الفتية يعيشون في قصور آبائهم، بين أيديهم النعيم والجاه، وكان بوسعهم أن يسكتوا فيسلموا ويعيشوا مكرّمين. لكن نور الإيمان إذا دخل القلب لم يرضَ لصاحبه أن يعيش كذبةً كاملة؛ فصار كلّ يومٍ يمرّ عليهم وهم يرون الأصنام تُعبد من دون الله أثقل على صدورهم من الجبال. عند ذلك عرفوا أن لحظة الاختيار قد جاءت: إما الدنيا كلها، وإما الله وحده."
+     ],
+     "quote": {
+      "text": "إِنَّهُمْ فِتْيَةٌ آمَنُوا بِرَبِّهِمْ وَزِدْنَاهُمْ هُدًى ۝ وَرَبَطْنَا عَلَىٰ قُلُوبِهِمْ إِذْ قَامُوا فَقَالُوا رَبُّنَا رَبُّ السَّمَاوَاتِ وَالْأَرْضِ",
+      "source": "سورة الكهف • آية 13–14"
+     }
+    },
+    {
+     "heading": "الفرار بالدين",
+     "paragraphs": [
+      "وقف الفتية أمام الملك موقفًا شجاعًا، أعلنوا فيه توحيدهم ولم يخافوا بطشه، فأمهلهم الملك أيامًا لعلهم يرجعون، فكانت المهلة فرصةً للنجاة. خرج الفتية من المدينة سرًّا، لا يحملون من الدنيا إلا إيمانهم، وتبعهم كلبٌ لهم فلم يطردوه، حتى انتهوا إلى غارٍ واسعٍ في جبلٍ قريب، فدخلوه وجعلوه مأوًى وملاذًا.",
+      "وفي الغار رفعوا أكفّهم بالدعاء: أن يهيّئ الله لهم من أمرهم رشدًا، وأن ينشر عليهم من رحمته. وما هي إلا لحظات حتى ألقى الله عليهم نومًا عميقًا، فضرب على آذانهم، فلا صوت يوقظهم ولا ضجيج يزعجهم، وبسط كلبهم ذراعيه بالوصيد عند باب الغار كأنه حارسٌ أمين.",
+      "أما الملك، فلما انقضت المهلة ولم يرجع الفتية، أرسل في طلبهم فلم يجد لهم أثرًا، حتى قيل له: إنهم دخلوا غارًا في الجبل. فأمر أن يُبنى على باب الغار جدارٌ يُغلق عليهم، وقال: اتركوهم يموتون فيه جوعًا وعطشًا. ولم يدرِ أن الجدار الذي ظنّه قبرًا صار — بأمر الله — سترًا يحفظهم من أعين الناس وعبث العابثين قرونًا طويلة."
+     ],
+     "quote": {
+      "text": "إِذْ أَوَى الْفِتْيَةُ إِلَى الْكَهْفِ فَقَالُوا رَبَّنَا آتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا",
+      "source": "سورة الكهف • آية 10"
+     }
+    },
+    {
+     "heading": "نومة القرون",
+     "paragraphs": [
+      "مرّت الأيام والشهور والسنون، والفتية نائمون لا يشعرون بشيء. جعل الله الشمس إذا طلعت تزاور عن كهفهم ذات اليمين، وإذا غربت تقرضهم ذات الشمال، فلا تحرقهم حرارتها ولا يحرمون نورها ونسيمها، وكان الله يقلّبهم ذات اليمين وذات الشمال حتى لا تأكل الأرض أجسادهم. لو اطّلع عليهم أحدٌ لولّى منهم فرارًا ولملئ منهم رعبًا، لما ألقى الله عليهم من المهابة.",
+      "ومات الملك الظالم، وجاء بعده ملوكٌ وقرون، وتغيّرت المدينة وأهلها، حتى آمن أهلها بالله وبالبعث بعد الموت، واختلفوا في أمر القيامة؛ فأراد الله أن يجعل من هؤلاء الفتية آيةً حيّةً تمشي بين الناس على قدرته على البعث والنشور.",
+      "وكان رجلان صالحان من أهل المدينة الأولى قد كتبا أسماء الفتية وقصّتهم في لوحٍ من رصاص، وجعلاه في تابوتٍ من نحاس دفناه في بنيان الغار، فبقيت القصة مكتوبةً تنتظر يومها، كما بقي الفتية نائمين ينتظرون يومهم. هكذا حفظ الله القصة من وجهين: أجسادًا لا تبلى، وخبرًا مكتوبًا لا يضيع."
+     ],
+     "quote": null
+    },
+    {
+     "heading": "البعث بعد ثلاثمائة سنين وتسع",
+     "paragraphs": [
+      "ثم بعثهم الله من نومهم الطويل، فتساءلوا بينهم: كم لبثتم؟ قال قائلٌ منهم: لبثنا يومًا أو بعض يوم. وقال آخرون: ربّكم أعلم بما لبثتم. وكانوا قد ناموا ثلاثمائة سنين وازدادوا تسعًا، وهم لا يعلمون. بعثوا أحدهم بورقهم — نقودهم الفضية — إلى المدينة لينظر أيّها أزكى طعامًا فليأتهم برزقٍ منه، وأوصوه أن يتلطّف ولا يشعرنّ بهم أحدًا.",
+      "دخل الفتى المدينة فإذا هي غير المدينة التي يعرفها: وجوهٌ لا يعرفها، وعمارةٌ تغيّرت، وأسواقٌ تبدّلت. فلما دفع النقود القديمة إلى البائع تعجّب الرجل؛ فهذه عملة ملوكٍ ماتوا منذ قرون! وانتشر الخبر حتى وصل إلى الملك الصالح، فخرج وأهل المدينة إلى الغار، فرأوا الآية رأي العين: فتيةٌ ناموا قبل ثلاثة قرون ثم قاموا يتكلمون.",
+      "وهناك، عند باب الغار، أسلم الفتية أرواحهم إلى بارئها بعد أن أدّوا الرسالة التي بعثهم الله من أجلها: أن يعلم الناس أن وعد الله حقّ، وأن الساعة آتيةٌ لا ريب فيها. فاختلف أهل المدينة في شأنهم، وقال الذين غلبوا على أمرهم: لنتّخذنّ عليهم مسجدًا.",
+      "وبقيت قصّتهم تُتلى في كتاب الله إلى يوم القيامة، يقرؤها المسلمون كلّ جمعةٍ في سورة الكهف، نورًا بين الجمعتين كما أخبر النبي ﷺ. فتيةٌ لا نعرف أسماءهم ولا عددهم على وجه اليقين — وقد نهانا الله عن الجدال في ذلك — لكننا نعرف يقينًا أثمن: أنهم آمنوا فزادهم الله هدى، وأن من ترك شيئًا لله عوّضه الله خيرًا منه، ولو بعد ثلاثمائة سنين وتسع."
+     ],
+     "quote": {
+      "text": "وَلَبِثُوا فِي كَهْفِهِمْ ثَلَاثَ مِائَةٍ سِنِينَ وَازْدَادُوا تِسْعًا ۝ قُلِ اللَّهُ أَعْلَمُ بِمَا لَبِثُوا ۖ لَهُ غَيْبُ السَّمَاوَاتِ وَالْأَرْضِ",
+      "source": "سورة الكهف • آية 25–26"
+     }
+    }
+   ],
+   "lessons": [
+    "الشباب أقدر الناس على حمل الحقّ والثبات عليه؛ فأبطال القصة فتيةٌ في عمر الزهور.",
+    "من فرّ بدينه من الفتنة حفظه الله، ولو نام قرونًا كاملة.",
+    "صحبة الصالحين حصنٌ في زمن الفتن؛ اجتمع الفتية على الإيمان فنجّاهم الله جميعًا.",
+    "قدرة الله على البعث بعد الموت آيةٌ مشهودة: نومة الكهف صورةٌ مصغّرة من يوم القيامة.",
+    "الأدب مع الله في السؤال: «ربّكم أعلم بما لبثتم» — فوّضوا العلم إلى الله حين اشتبه عليهم الأمر."
+   ],
+   "sources": [
+    "القرآن الكريم — سورة الكهف، الآيات 9–26.",
+    "ابن كثير — تفسير سورة الكهف، و«البداية والنهاية».",
+    "السرد مكتوب أصلًا لهذا التطبيق بأسلوبنا، موثّقًا من المصادر أعلاه."
+   ]
+  },
+  {
+   "id": "story-22",
+   "category": "quran",
+   "title": "أيوب عليه السلام: صبرٌ يُضرب به المثل",
+   "summary": "ابتلاء أيوب وطول صبره وعاقبة الشكر.",
+   "episode": null,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-23",
+   "category": "quran",
+   "title": "يونس عليه السلام: في ظلمات ثلاث",
+   "summary": "في بطن الحوت ودعوة ذي النون وتوبة أهل نينوى.",
+   "episode": null,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-24",
+   "category": "quran",
+   "title": "سليمان عليه السلام: ملكٌ وهدية بلقيس",
+   "summary": "حكمة سليمان وقصة الهدهد وملكة سبأ.",
+   "episode": null,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-25",
+   "category": "quran",
+   "title": "مريم وعيسى عليهما السلام: كلمة الله",
+   "summary": "نشأة مريم البتول وميلاد عيسى عليه السلام.",
+   "episode": null,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-26",
+   "category": "quran",
+   "title": "قارون: كنوز الأرض وعاقبة الغرور",
+   "summary": "كنوز قارون وخسف الأرض وعاقبة الكبر.",
+   "episode": null,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-27",
+   "category": "quran",
+   "title": "صاحب الجنتين: حوار الغني والفقير",
+   "summary": "حوار صاحب الجنتين وعاقبة الغرور بالنعمة.",
+   "episode": null,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-28",
+   "category": "quran",
+   "title": "أصحاب الأخدود: ثباتٌ حتى النار",
+   "summary": "الغلام والراهب وثبات المؤمنين على الحق.",
+   "episode": null,
+   "hero": null,
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-29",
+   "category": "sahaba",
+   "title": "أبو بكر الصديق رضي الله عنه",
+   "summary": "الصاحب في الغار وأول خليفة للمسلمين.",
+   "episode": null,
+   "hero": "أبو بكر الصديق رضي الله عنه",
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-30",
+   "category": "sahaba",
+   "title": "عمر بن الخطاب رضي الله عنه",
+   "summary": "الفاروق: من شدة الجاهلية إلى عدل الخلافة.",
+   "episode": null,
+   "hero": "عمر بن الخطاب رضي الله عنه",
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-31",
+   "category": "sahaba",
+   "title": "عثمان بن عفان رضي الله عنه",
+   "summary": "ذو النورين وجامع القرآن في مصحف واحد.",
+   "episode": null,
+   "hero": "عثمان بن عفان رضي الله عنه",
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-32",
+   "category": "sahaba",
+   "title": "علي بن أبي طالب رضي الله عنه",
+   "summary": "فداء ليلة الهجرة وباب مدينة العلم.",
+   "episode": null,
+   "hero": "علي بن أبي طالب رضي الله عنه",
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-33",
+   "category": "sahaba",
+   "title": "خديجة بنت خويلد رضي الله عنها",
+   "summary": "أول المؤمنين وسند الدعوة الأول.",
+   "episode": null,
+   "hero": "خديجة بنت خويلد رضي الله عنها",
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-34",
+   "category": "sahaba",
+   "title": "حمزة بن عبد المطلب رضي الله عنه",
+   "summary": "أسد الله وسيد الشهداء.",
+   "episode": null,
+   "hero": "حمزة بن عبد المطلب رضي الله عنه",
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-35",
+   "category": "sahaba",
+   "title": "بلال بن رباح رضي الله عنه",
+   "summary": "«أحدٌ أحد» وصوت الأذان الأول.",
+   "episode": null,
+   "hero": "بلال بن رباح رضي الله عنه",
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-36",
+   "category": "sahaba",
+   "title": "مصعب بن عمير رضي الله عنه",
+   "summary": "أول سفير في الإسلام وبذرة المدينة.",
+   "episode": null,
+   "hero": "مصعب بن عمير رضي الله عنه",
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-37",
+   "category": "sahaba",
+   "title": "سلمان الفارسي رضي الله عنه",
+   "summary": "باحث عن الحق من أصبهان إلى خندق المدينة.",
+   "episode": null,
+   "hero": "سلمان الفارسي رضي الله عنه",
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-38",
+   "category": "sahaba",
+   "title": "خالد بن الوليد رضي الله عنه",
+   "summary": "سيف الله المسلول وعبقرية الميدان.",
+   "episode": null,
+   "hero": "خالد بن الوليد رضي الله عنه",
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-39",
+   "category": "sahaba",
+   "title": "أبو ذر الغفاري رضي الله عنه",
+   "summary": "زهدٌ وصدع بالحق لا يخشى فيه لومة لائم.",
+   "episode": null,
+   "hero": "أبو ذر الغفاري رضي الله عنه",
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-40",
+   "category": "sahaba",
+   "title": "عبد الله بن مسعود رضي الله عنه",
+   "summary": "أول من جهر بالقرآن في مكة.",
+   "episode": null,
+   "hero": "عبد الله بن مسعود رضي الله عنه",
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-41",
+   "category": "sahaba",
+   "title": "زيد بن حارثة وابنه أسامة رضي الله عنهما",
+   "summary": "الحبّ ابن الحبّ في بيت النبوة.",
+   "episode": null,
+   "hero": "زيد بن حارثة وابنه أسامة رضي الله عنهما",
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-42",
+   "category": "sahaba",
+   "title": "أسماء بنت أبي بكر رضي الله عنها",
+   "summary": "ذات النطاقين وبطولة ليلة الهجرة.",
+   "episode": null,
+   "hero": "أسماء بنت أبي بكر رضي الله عنها",
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-43",
+   "category": "tabiin",
+   "title": "أويس القرني",
+   "summary": "خير التابعين الذي لم يرَ النبي ﷺ وبشّر به.",
+   "episode": null,
+   "hero": "أويس القرني",
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-44",
+   "category": "tabiin",
+   "title": "الحسن البصري",
+   "summary": "سيد التابعين وزهد البصرة وبلاغتها.",
+   "episode": null,
+   "hero": "الحسن البصري",
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-45",
+   "category": "tabiin",
+   "title": "سعيد بن المسيب",
+   "summary": "عالم المدينة وسيد التابعين علمًا.",
+   "episode": null,
+   "hero": "سعيد بن المسيب",
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-46",
+   "category": "tabiin",
+   "title": "عمر بن عبد العزيز",
+   "summary": "الخليفة العادل وقصة إحياء العدل.",
+   "episode": null,
+   "hero": "عمر بن عبد العزيز",
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-47",
+   "category": "tabiin",
+   "title": "عروة بن الزبير",
+   "summary": "العلم والعبادة والثبات يوم الحرة.",
+   "episode": null,
+   "hero": "عروة بن الزبير",
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-48",
+   "category": "tabiin",
+   "title": "رابعة العدوية",
+   "summary": "الزهد والمحبة في بصرة القرن الثاني.",
+   "episode": null,
+   "hero": "رابعة العدوية",
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-49",
+   "category": "tabiin",
+   "title": "سعيد بن جبير",
+   "summary": "العلم والشهادة أمام الحجاج.",
+   "episode": null,
+   "hero": "سعيد بن جبير",
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-50",
+   "category": "tabiin",
+   "title": "عطاء بن أبي رباح",
+   "summary": "مفتي مكة وإمام أهلها من الموالي.",
+   "episode": null,
+   "hero": "عطاء بن أبي رباح",
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-51",
+   "category": "tabiin",
+   "title": "محمد بن سيرين",
+   "summary": "الورع الخالص وتعبير الرؤيا.",
+   "episode": null,
+   "hero": "محمد بن سيرين",
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  },
+  {
+   "id": "story-52",
+   "category": "tabiin",
+   "title": "إبراهيم النخعي",
+   "summary": "فقيه الكوفة الشاب.",
+   "episode": null,
+   "hero": "إبراهيم النخعي",
+   "status": "coming_soon",
+   "audio_status": "pending_production",
+   "read_minutes": 7,
+   "listen_minutes": 11
+  }
+ ]
+}

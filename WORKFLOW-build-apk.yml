@@ -1,0 +1,88 @@
+name: Build APK (Siyar wa Noor)
+
+# Prepared locally and YAML-verified. Per the GitHub-connector limitation
+# (403 on .github/workflows/), this file must be created ONCE through the
+# GitHub web UI in the new repo, pasted whole. After that it can be updated
+# through the normal flow.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'lib/**'
+      - 'android/**'
+      - 'assets/**'
+      - 'pubspec.yaml'
+      - 'pubspec.lock'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # Pinned tool versions (BUILD-INFO.md) — do not float to latest stable.
+      - name: Setup Flutter 3.50.1
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+
+      - name: Pub get
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Check signing secrets presence
+        id: signing
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Decode keystore
+        if: steps.signing.outputs.present == 'true'
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/siyar-release.jks"
+          echo "KEYSTORE_FILE=$RUNNER_TEMP/siyar-release.jks" >> "$GITHUB_ENV"
+
+      - name: Build release APK (single universal, arm64-only via abiFilters)
+        env:
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: flutter build apk --release --target-platform android-arm64
+
+      - name: Verify APK identity + ABI contents
+        run: |
+          APK=$(ls build/app/outputs/flutter-apk/app-release.apk)
+          echo "APK: $APK ($(stat -c%s "$APK") bytes)"
+          unzip -l "$APK" | grep 'lib/' | awk '{print $4}' | cut -d/ -f2 | sort -u
+          if unzip -l "$APK" | grep -E 'lib/(armeabi-v7a|x86_64|x86)/'; then
+            echo "::error::APK contains non-arm64 native libraries"
+            exit 1
+          fi
+          "$ANDROID_HOME/build-tools/37.0.0/aapt2" dump badging "$APK" 2>/dev/null | head -3 || \
+          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$APK" | head -3
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SiyarWaNoor-release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
