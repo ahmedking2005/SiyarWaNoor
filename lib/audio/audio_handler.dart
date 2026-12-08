@@ -9,7 +9,7 @@ import 'package:just_audio/just_audio.dart';
 /// (Ahmed's requirement: our own human-like voice, never the system robot voice).
 ///
 /// A story's audio is a list of chapter files (one per story section).
-/// Each chapter is a queue item: id = "<storyId>#<chapterIndex>".
+/// Each chapter is a queue item: id = `"<storyId>#<chapterIndex>"`.
 class StoryAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
   StoryAudioHandler() {
     _player.playbackEventStream.map(_transformEvent).listen(playbackState.add);

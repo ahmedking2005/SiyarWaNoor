@@ -178,7 +178,7 @@ class PlayerSheet extends StatelessWidget {
                                     borderRadius: BorderRadius.circular(999),
                                   ),
                                   child: Text(
-                                    '${sp}×',
+                                    '$sp×',
                                     style: TextStyle(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w600,
