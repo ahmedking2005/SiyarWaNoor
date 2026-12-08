@@ -71,16 +71,16 @@ jobs:
           echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/siyar-release.jks"
           echo "KEYSTORE_FILE=$RUNNER_TEMP/siyar-release.jks" >> "$GITHUB_ENV"
 
-      - name: Build release APK (single universal, arm64-only via abiFilters)
+      - name: Build release APK (split-per-abi, ship arm64 only)
         env:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-        run: flutter build apk --release --target-platform android-arm64
+        run: flutter build apk --release --split-per-abi
 
       - name: Verify APK identity + ABI contents
         run: |
-          APK=$(ls build/app/outputs/flutter-apk/app-release.apk)
+          APK=$(ls build/app/outputs/flutter-apk/app-arm64-v8a-release.apk)
           echo "APK: $APK ($(stat -c%s "$APK") bytes)"
           unzip -l "$APK" | grep 'lib/' | awk '{print $4}' | cut -d/ -f2 | sort -u
           if unzip -l "$APK" | grep -E 'lib/(armeabi-v7a|x86_64|x86)/'; then
@@ -94,4 +94,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: SiyarWaNoor-release-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
