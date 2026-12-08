@@ -164,7 +164,7 @@
       "episode": 3,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -229,7 +229,7 @@
       "episode": 4,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -297,7 +297,7 @@
       "episode": 5,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -362,7 +362,7 @@
       "episode": 6,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -428,7 +428,7 @@
       "episode": 7,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -493,7 +493,7 @@
       "episode": 8,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -561,7 +561,7 @@
       "episode": 9,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -626,7 +626,7 @@
       "episode": 10,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -691,7 +691,7 @@
       "episode": 11,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -759,7 +759,7 @@
       "episode": 12,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -827,7 +827,7 @@
       "episode": 13,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -898,7 +898,7 @@
       "episode": 14,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -966,7 +966,7 @@
       "episode": null,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -1036,7 +1036,7 @@
       "episode": null,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -1106,7 +1106,7 @@
       "episode": null,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -1176,7 +1176,7 @@
       "episode": null,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -1243,7 +1243,7 @@
       "episode": null,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -1313,7 +1313,7 @@
       "episode": null,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -1381,7 +1381,7 @@
       "episode": null,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 5,
       "listen_minutes": 7,
       "sections": [
@@ -1453,7 +1453,7 @@
       "episode": null,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -1520,7 +1520,7 @@
       "episode": null,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -1590,7 +1590,7 @@
       "episode": null,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -1660,7 +1660,7 @@
       "episode": null,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -1733,7 +1733,7 @@
       "episode": null,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -1803,7 +1803,7 @@
       "episode": null,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -1870,7 +1870,7 @@
       "episode": null,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -1935,7 +1935,7 @@
       "episode": null,
       "hero": "أبو بكر الصديق رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -2004,7 +2004,7 @@
       "episode": null,
       "hero": "عمر بن الخطاب رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -2073,7 +2073,7 @@
       "episode": null,
       "hero": "عثمان بن عفان رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -2139,7 +2139,7 @@
       "episode": null,
       "hero": "علي بن أبي طالب رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -2205,7 +2205,7 @@
       "episode": null,
       "hero": "خديجة بنت خويلد رضي الله عنها",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -2271,7 +2271,7 @@
       "episode": null,
       "hero": "حمزة بن عبد المطلب رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -2337,7 +2337,7 @@
       "episode": null,
       "hero": "بلال بن رباح رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -2403,7 +2403,7 @@
       "episode": null,
       "hero": "مصعب بن عمير رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -2472,7 +2472,7 @@
       "episode": null,
       "hero": "سلمان الفارسي رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -2538,7 +2538,7 @@
       "episode": null,
       "hero": "خالد بن الوليد رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -2604,7 +2604,7 @@
       "episode": null,
       "hero": "أبو ذر الغفاري رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -2673,7 +2673,7 @@
       "episode": null,
       "hero": "عبد الله بن مسعود رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -2742,7 +2742,7 @@
       "episode": null,
       "hero": "زيد بن حارثة وابنه أسامة رضي الله عنهما",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -2811,7 +2811,7 @@
       "episode": null,
       "hero": "أسماء بنت أبي بكر رضي الله عنها",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -2877,7 +2877,7 @@
       "episode": null,
       "hero": "أويس القرني",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -2946,7 +2946,7 @@
       "episode": null,
       "hero": "الحسن البصري",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -3012,7 +3012,7 @@
       "episode": null,
       "hero": "سعيد بن المسيب",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -3078,7 +3078,7 @@
       "episode": null,
       "hero": "عمر بن عبد العزيز",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -3147,7 +3147,7 @@
       "episode": null,
       "hero": "عروة بن الزبير",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -3216,7 +3216,7 @@
       "episode": null,
       "hero": "رابعة العدوية",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -3285,7 +3285,7 @@
       "episode": null,
       "hero": "سعيد بن جبير",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -3354,7 +3354,7 @@
       "episode": null,
       "hero": "عطاء بن أبي رباح",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -3420,7 +3420,7 @@
       "episode": null,
       "hero": "محمد بن سيرين",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -3489,7 +3489,7 @@
       "episode": null,
       "hero": "إبراهيم النخعي",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -3558,7 +3558,7 @@
       "episode": null,
       "hero": "عبد الله بن عمر رضي الله عنهما",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 5,
       "listen_minutes": 7,
       "sections": [
@@ -3621,7 +3621,7 @@
       "episode": null,
       "hero": "أبو هريرة رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 5,
       "listen_minutes": 7,
       "sections": [
@@ -3688,7 +3688,7 @@
       "episode": null,
       "hero": "أبو هريرة رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 5,
       "listen_minutes": 7,
       "sections": [
@@ -3751,7 +3751,7 @@
       "episode": null,
       "hero": "أبو هريرة رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 5,
       "listen_minutes": 7,
       "sections": [
@@ -3815,7 +3815,7 @@
       "episode": null,
       "hero": "أبو سعيد الخدري رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 5,
       "listen_minutes": 7,
       "sections": [
@@ -3878,7 +3878,7 @@
       "episode": null,
       "hero": "سلمان الفارسي رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 6,
       "listen_minutes": 8,
       "sections": [
@@ -3937,7 +3937,7 @@
       "episode": null,
       "hero": "عمر بن الخطاب رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 5,
       "listen_minutes": 7,
       "sections": [
@@ -3997,7 +3997,7 @@
       "episode": null,
       "hero": "عمر بن الخطاب رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 5,
       "listen_minutes": 7,
       "sections": [
@@ -4061,7 +4061,7 @@
       "episode": null,
       "hero": "جليبيب رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 5,
       "listen_minutes": 7,
       "sections": [
@@ -4127,7 +4127,7 @@
       "episode": null,
       "hero": "مصعب بن عمير رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 5,
       "listen_minutes": 7,
       "sections": [
@@ -4192,7 +4192,7 @@
       "episode": null,
       "hero": "سعد بن معاذ رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 5,
       "listen_minutes": 7,
       "sections": [
@@ -4254,7 +4254,7 @@
       "episode": null,
       "hero": "بلال بن رباح رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 5,
       "listen_minutes": 7,
       "sections": [
@@ -4320,7 +4320,7 @@
       "episode": null,
       "hero": "أبو بكر الصديق رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 5,
       "listen_minutes": 7,
       "sections": [
@@ -4386,7 +4386,7 @@
       "episode": null,
       "hero": "علي بن أبي طالب رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 5,
       "listen_minutes": 7,
       "sections": [
@@ -4449,7 +4449,7 @@
       "episode": null,
       "hero": "خالد بن الوليد رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 5,
       "listen_minutes": 7,
       "sections": [
@@ -4515,7 +4515,7 @@
       "episode": null,
       "hero": "أبو طلحة الأنصاري رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 5,
       "listen_minutes": 7,
       "sections": [
@@ -4582,7 +4582,7 @@
       "episode": null,
       "hero": "زيد بن حارثة رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 5,
       "listen_minutes": 7,
       "sections": [
@@ -4644,7 +4644,7 @@
       "episode": null,
       "hero": "حمزة بن عبد المطلب رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 5,
       "listen_minutes": 7,
       "sections": [
@@ -4709,7 +4709,7 @@
       "episode": null,
       "hero": "عبد الله بن مسعود رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 5,
       "listen_minutes": 7,
       "sections": [
@@ -4775,7 +4775,7 @@
       "episode": null,
       "hero": "عمار بن ياسر رضي الله عنه",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 5,
       "listen_minutes": 7,
       "sections": [
@@ -4844,7 +4844,7 @@
       "episode": null,
       "hero": "أسماء بنت أبي بكر رضي الله عنها",
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 5,
       "listen_minutes": 7,
       "sections": [

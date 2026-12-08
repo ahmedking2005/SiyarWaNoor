@@ -577,3 +577,18 @@ category `sahaba`, per-story word counts all within 600–950.
 - **Completed:** 2 stories narrated with the fixed production voice (Google Gemini TTS, voice Rasalgethi, ar-EG) — story-01 (7.2 min, 430.9 s) and story-02 (6.7 min, 399.7 s); MP3s verified in `audio-prod/` and tracked in `audio-prod/progress.json`.
 - **Status flags:** `audio_status` set to `ready` for story-01 and story-02 only in `assets/data/stories.json`; the other 71 stories remain `pending_production`. JSON re-validated after the edit: 73 stories, category counts unchanged (sahaba 35, seerah 14, quran 14, tabiin 10).
 - **Quota:** the free-tier daily quota was exhausted at ~12 chunks/day, so production stopped after these 2 stories. The production script `tools/produce_audio.py` is resumable via `audio-prod/progress.json` — re-running it continues where it stopped once quota resets.
+
+## 17) v1.0.1 signed delivery (2026-12-08)
+
+- **Delivered:** `delivery/SiyarWaNoor-v1.0.1-arm64.apk` — 31,298,310 bytes, SHA-256 `1c0e5cd8ec41830a5552f55cf78a735e74ec6f9c1f12b72f9fe618e8efdc117d`.
+- **Source:** CI Run artifact `app-arm64-v8a-release.apk` (31,242,533 bytes, unsigned — confirmed DOES NOT VERIFY), zipaligned (`zipalign -p 4`) then signed locally with the fixed keystore `signing/siyar-release.jks` (alias `siyar`).
+- **Verification:** apksigner Verifies — v2 ✓, v3 ✓; cert `CN=Siyar wa Noor, O=Ahmed, C=EG`, cert SHA-256 `6690e14322c428912271787938b66e2d0fb7e576ba65d69f5016bd3dd043cb76` — identical to v1.0.0, so it installs as an update. Badging: `com.ahmed.siyarwanoor`, versionCode 2002, versionName 1.0.1. Native libs: `lib/arm64-v8a/` only. Zipalign check passed.
+- **Icon:** the APK's `application-icon-640` (`res/o-.png`, 192×192) is the NEW emerald/gold logo — bytes differ from the source `mipmap-xxxhdpi/ic_launcher.png` due to AGP PNG re-encoding, but PIL pixel comparison shows mean absolute pixel difference 0.0 and identical average RGB (34.9, 59.2, 41.0): pixel-identical, not the Flutter default.
+
+## 18) Full audio library complete (2026-12-08)
+
+- **All 73 stories now have narration produced** — totals: ~7.5 hours of audio, 154.6 MiB, all files in `audio-prod/` (one `<storyId>.mp3` per story, 48 kbps mono, ffprobe-verified; `audio-prod/progress.json` records 73/73 done).
+- **Voices:** story-01 and story-02 in Google Gemini TTS (voice Rasalgethi, ar-EG); the remaining 71 stories in Edge TTS (voice Hamed, ar-SA) — Ahmed's decision after the Gemini free-tier daily quota stopped production at ~12 chunks/day.
+- **App data:** `audio_status` set to `ready` for all 73 stories in `assets/data/stories.json` (validated: 73 stories, 73 unique ids, categories sahaba 35 / seerah 14 / quran 14 / tabiin 10).
+- **Hosting status:** all 73 MP3s are in `audio-prod/` pending upload as assets to the existing `audio-v1` GitHub Release (story-01.mp3 and story-02.mp3 are already published there); the app downloads from that release per story via `kStoryAudioBaseUrl`.
+- **Version:** bumped to 1.0.2+3 for the build that ships the all-ready audio flags.

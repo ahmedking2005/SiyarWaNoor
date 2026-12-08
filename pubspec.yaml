@@ -1,7 +1,7 @@
 name: siyar_wa_noor
 description: "سِيَر ونور — صحيح البخاري وصحيح مسلم ومكتبة قصص صوتية (السيرة، قصص القرآن، الصحابة، التابعون)."
 publish_to: 'none'
-version: 1.0.1+2
+version: 1.0.2+3
 
 environment:
   sdk: ^3.14.0
