@@ -508,3 +508,64 @@ new emerald/gold icons (real PNGs, regenerated 2026-12-08 13:43 local).
   and then renders its child bare.
 - No build attempted locally (the Gradle-daemon dispatch failure from
   earlier today is an environment issue; CI builds the pushed commit).
+
+## Extra Sahaba story pack — stories_extra.json (2026-12-08)
+
+21 new fully-written stories added in a SEPARATE file
+`assets/data/stories_extra.json` (top-level `{"stories": [...]}`),
+same schema as `stories.json`'s ready entries (sections/quote,
+lessons, sources, status `ready`, audio_status `pending_production`).
+`stories.json` was NOT touched (concurrent writer); merge of the
+extra pack into the main catalogue is a later step. All stories are
+original retellings, 600–950 Arabic words each (13,405 words total),
+prioritising narrated hadith-stories in Bukhari/Muslim. Weak/fabricated
+famous tales were deliberately excluded (e.g. ثعلبة الذي مات من الخوف,
+رسالة عمر إلى نيل مصر). أويس القرني was swapped for أبو طلحة/بيرحاء
+because أويس already exists in the main catalogue (tabiin, story-43).
+
+| # | id | Story | Primary source |
+|---|----|-------|----------------|
+| 1 | sahaba-story-01 | أصحاب الغار: صخرةٌ أزاحها العمل الصالح | البخاري (2272) ومسلم (2743) — رواية ابن عمر |
+| 2 | sahaba-story-02 | أبو هريرة وحارسٌ من الشيطان: فضل آية الكرسي | البخاري (2311) |
+| 3 | sahaba-story-03 | الأعمى والأبرص والأقرع: ابتلاء النعمة | البخاري (3464) ومسلم (2964) — رواية أبي هريرة |
+| 4 | sahaba-story-04 | جريج العابد: دعوة أمٍّ وبراءةٌ نطق بها رضيع | البخاري (2482) ومسلم (2550) — رواية أبي هريرة |
+| 5 | sahaba-story-05 | قاتل التسعة والتسعين: باب التوبة لا يُغلق | البخاري (3470) ومسلم (2766) — رواية أبي سعيد |
+| 6 | sahaba-story-06 | سلمان الفارسي: رحلة البحث عن الحقّ | مسند أحمد (23737)، سيرة ابن هشام، طبقات ابن سعد |
+| 7 | sahaba-story-07 | عمر بن الخطاب والمرأة الجائعة: أميرٌ يطبخ للأيتام | البداية والنهاية لابن كثير، مناقب عمر لابن الجوزي — عن أسلم |
+| 8 | sahaba-story-08 | متى استعبدتم الناس: عدل عمر مع قبطيّ مصر | فتوح مصر لابن عبد الحكم، البداية والنهاية |
+| 9 | sahaba-story-09 | جليبيب: فقيرٌ زوّجه النبي ﷺ ثم حمله بيديه | مسلم (2472) — رواية أبي برزة |
+| 10 | sahaba-story-10 | مصعب بن عمير: سفير الإسلام الأول | البخاري (4043)، سيرة ابن هشام |
+| 11 | sahaba-story-11 | سعد بن معاذ: اهتزّ لموته عرش الرحمن | البخاري (3803) ومسلم (2466)، سيرة ابن هشام |
+| 12 | sahaba-story-12 | بلال بن رباح: أحدٌ أحد | سيرة ابن هشام، طبقات ابن سعد؛ البخاري (1149) ومسلم (2458) |
+| 13 | sahaba-story-13 | أبو بكر الصديق: أبقيتُ لهم الله ورسوله | الترمذي (3675) وأبو داود (1678)، البخاري (466) |
+| 14 | sahaba-story-14 | علي بن أبي طالب: الشابّ الذي علّمه النبي ﷺ القضاء | أبو داود (3582) والترمذي (1331)، مسند أحمد والنسائي الكبرى (قضية الحفرة) |
+| 15 | sahaba-story-15 | خالد بن الوليد: سيف الله في اليرموك | البخاري (4262، 4265)، تاريخ الطبري، فتوح الشام للأزدي |
+| 16 | sahaba-story-16 | أبو طلحة الأنصاري: بيرحاء أحبُّ أموالي إليّ | البخاري (1461) ومسلم (998) |
+| 17 | sahaba-story-17 | زيد بن حارثة: اختار النبي ﷺ على أبيه | سيرة ابن هشام؛ البخاري (3717، 4261) |
+| 18 | sahaba-story-18 | حمزة بن عبد المطلب: أسد الله | البخاري (4072) — رواية وحشي، سيرة ابن هشام |
+| 19 | sahaba-story-19 | عبد الله بن مسعود: أول من جهر بالقرآن | سيرة ابن هشام؛ الترمذي (3854)، البخاري (3762) |
+| 20 | sahaba-story-20 | عمار بن ياسر: صبرًا آل ياسر فإن موعدكم الجنة | سيرة ابن هشام، مستدرك الحاكم؛ البخاري (447) ومسلم (2916) |
+| 21 | sahaba-story-21 | أسماء بنت أبي بكر: ذات النطاقين | البخاري (2979)، مسلم (2545) |
+
+Validation: JSON parses; every story matches the ready-entry key set
+exactly, 4 sections each, unique ids `sahaba-story-01`…`sahaba-story-21`,
+category `sahaba`, per-story word counts all within 600–950.
+
+---
+
+## قصص مكتملة — كل الـ52 قصة جاهزة (2026-12-08)
+
+- كُتبت النصوص الـ51 المتبقية أصلًا لهذا التطبيق (من القرآن الكريم وكتب ابن كثير وابن هشام والذهبي وابن سعد وابن الجوزي — مصادر كلاسيكية عامة الملكية؛ لا نص منقول من «الرحيق المختوم» أو كتب الباشا) بنفس قالب «أصحاب الكهف»: 4 أقسام لكل قصة (heading + فقرات + اقتباس قرآني موثّق بالسورة والآية حيث يناسب)، دروس/عِبَر، وسطر مصادر.
+- حُدّث `assets/data/stories.json` في مكانه: كل قصة بنفس الـid والترتيب والبيانات الوصفية، و`status` أصبحت `ready` للجميع — لم يتبقَّ أي `coming_soon`.
+- التحقق (python json.load): 52 قصة، كلها بأقسام غير فارغة؛ إجمالي كلمات المتن ≈ 36,233 كلمة (متوسط ≈ 697/قصة، مدى 555–874).
+  - السيرة: 14 قصة ≈ 9,193 كلمة | قصص القرآن: 14 (منها الكهف) ≈ 9,271 | الصحابة: 14 ≈ 10,443 | التابعون: 10 ≈ 7,326.
+- ملفات الدفعات والدمج محفوظة في `tools/story_batches/` (seerah_a/b/c, quran_a/b, sahaba_a/b, tabiin_a/b + merge_story_batches.py) لإعادة التوليد عند الحاجة.
+- لم يُدفع شيء إلى GitHub في هذه الخطوة. حالة الصوت لكل قصة تبقى `pending_production` بانتظار اختيار صوت الراوي.
+
+---
+
+## 15) v1.0.1 data merge + narrator decision (2026-12-08)
+
+- **Merge:** `assets/data/stories_extra.json` (21 Sahaba stories, sahaba-story-01…21) merged into `assets/data/stories.json` — appended at the end of the stories array (the app groups by the `category` field). Verified with python json.load: **73 stories total** — sahaba 35, seerah 14, quran 14, tabiin 10 — all status `ready`, 73 unique ids, no duplicates. No `audio_status` was changed (all remain `pending_production`; audio production is a separate job).
+- **Version bump:** pubspec.yaml → `1.0.1+2`.
+- **Narrator decision:** Ahmed picked narrator voice 8 — Google Gemini TTS, voice Rasalgethi, ar-EG, calm-storyteller style prompt (2026-12-08). This is the fixed production voice for all story narration going forward.
