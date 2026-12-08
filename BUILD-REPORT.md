@@ -569,3 +569,11 @@ category `sahaba`, per-story word counts all within 600–950.
 - **Merge:** `assets/data/stories_extra.json` (21 Sahaba stories, sahaba-story-01…21) merged into `assets/data/stories.json` — appended at the end of the stories array (the app groups by the `category` field). Verified with python json.load: **73 stories total** — sahaba 35, seerah 14, quran 14, tabiin 10 — all status `ready`, 73 unique ids, no duplicates. No `audio_status` was changed (all remain `pending_production`; audio production is a separate job).
 - **Version bump:** pubspec.yaml → `1.0.1+2`.
 - **Narrator decision:** Ahmed picked narrator voice 8 — Google Gemini TTS, voice Rasalgethi, ar-EG, calm-storyteller style prompt (2026-12-08). This is the fixed production voice for all story narration going forward.
+
+---
+
+## 16) Audio production run 1 (2026-12-08)
+
+- **Completed:** 2 stories narrated with the fixed production voice (Google Gemini TTS, voice Rasalgethi, ar-EG) — story-01 (7.2 min, 430.9 s) and story-02 (6.7 min, 399.7 s); MP3s verified in `audio-prod/` and tracked in `audio-prod/progress.json`.
+- **Status flags:** `audio_status` set to `ready` for story-01 and story-02 only in `assets/data/stories.json`; the other 71 stories remain `pending_production`. JSON re-validated after the edit: 73 stories, category counts unchanged (sahaba 35, seerah 14, quran 14, tabiin 10).
+- **Quota:** the free-tier daily quota was exhausted at ~12 chunks/day, so production stopped after these 2 stories. The production script `tools/produce_audio.py` is resumable via `audio-prod/progress.json` — re-running it continues where it stopped once quota resets.

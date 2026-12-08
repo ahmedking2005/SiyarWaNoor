@@ -30,7 +30,7 @@
       "episode": 1,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
@@ -95,7 +95,7 @@
       "episode": 2,
       "hero": null,
       "status": "ready",
-      "audio_status": "pending_production",
+      "audio_status": "ready",
       "read_minutes": 7,
       "listen_minutes": 11,
       "sections": [
